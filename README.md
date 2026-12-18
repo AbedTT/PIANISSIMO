@@ -1,5 +1,49 @@
 # Pianissimo
 
+**Write sheet music as fast as you can type.** Pianissimo is a free music notation editor that runs in your browser. Press <kbd>E</kbd> <kbd>E</kbd> <kbd>F</kbd> <kbd>G</kbd> and the notes appear; press <kbd>Space</kbd> and you hear them.
+
+**[Try it in your browser](https://abedtt.github.io/PIANISSIMO/)** (no account, nothing to install) · [Download the desktop or Android app](https://github.com/AbedTT/PIANISSIMO/releases/latest) · [Keyboard guide](https://abedtt.github.io/PIANISSIMO/guide.html)
+
+![Typing the first bars of Ode to Joy in Pianissimo](docs/images/pianissimo-typing.gif)
+
+## What you can do
+
+- **Write with the keyboard.** Pick a note length with <kbd>1</kbd>-<kbd>7</kbd>, press <kbd>A</kbd>-<kbd>G</kbd>. Chords, ties, slurs, tuplets, lyrics, chord symbols and up to four voices per staff are each one key away.
+- **Hear every note.** About 30 instrument sounds, a drum kit, chord accompaniment in five styles, a metronome and a mixer.
+- **Practise.** Slow a piece down without changing the pitch, add swing, or let wait mode follow you on a MIDI keyboard or the on-screen piano.
+- **Sing it in, or turn a recording into notes.** Both run in your browser; recordings are not uploaded.
+- **Scan a page of printed music** into an editable score (desktop app, using the free Audiveris scanner).
+- **Take your music anywhere.** Export MusicXML (opens in MuseScore, Finale, Sibelius, Dorico and Flat), MIDI, WAV, PNG, SVG and PDF.
+- **Works offline.** Install it from your browser like an app. English, Français, Español and Deutsch.
+
+## Get it
+
+| Where | How |
+| --- | --- |
+| Any browser | Open **[the editor](https://abedtt.github.io/PIANISSIMO/app.html)**. Your scores are saved in your browser. |
+| Windows, macOS, Linux | Download from **[Releases](https://github.com/AbedTT/PIANISSIMO/releases/latest)**. See [docs/INSTALL.md](docs/INSTALL.md). |
+| Android 10+ | Download the `.apk` from **[Releases](https://github.com/AbedTT/PIANISSIMO/releases/latest)**. |
+| iPhone and iPad | Open the website in Safari and choose **Add to Home Screen**. |
+
+The free website runs entirely in your browser. Accounts, cloud library, share links, classes and live co-editing need a Pianissimo server, which you can run yourself ([docs/DEPLOY.md](docs/DEPLOY.md)).
+
+## Your first tune in 30 seconds
+
+1. Open the editor.
+2. Press <kbd>3</kbd> for quarter notes.
+3. Type `E E F G G F E D C C D E E D D`.
+4. Press <kbd>Space</kbd> to listen, then <kbd>?</kbd> to see every shortcut.
+
+## Feedback
+
+Found a bug or missing a feature? Please [open an issue](https://github.com/AbedTT/PIANISSIMO/issues) or start a [discussion](https://github.com/AbedTT/PIANISSIMO/discussions). If Pianissimo is useful to you, a star on this repository helps other people find it.
+
+![The Pianissimo editor](docs/images/screenshot-editor.png)
+
+---
+
+## For developers
+
 A keyboard-first music notation editor for the browser, with a public website, a cloud library and share links. You type music the way you type text: pick a note length, press a letter, keep going.
 
 Built with [VexFlow](https://www.vexflow.com/) (engraving, SMuFL Bravura font), [Tone.js](https://tonejs.github.io/) (playback) and a small PHP API. See [docs/ROADMAP.md](docs/ROADMAP.md) for what is done and what comes next, and [docs/flat-analysis.md](docs/flat-analysis.md) for the research behind the design.

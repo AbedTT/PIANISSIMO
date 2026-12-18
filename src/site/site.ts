@@ -8,12 +8,18 @@ import { registerServiceWorker } from '../pwa/register';
 // unexpected errors from here on reach the admins (admin.html)
 startErrorReporting();
 
+/**
+ * Set VITE_STATIC_HOSTING=true when building for a host with no PHP server (GitHub Pages):
+ * the shared-score pages have nothing to show there, so their links are left out.
+ */
+const STATIC_HOSTING = import.meta.env.VITE_STATIC_HOSTING === 'true';
+
 const NAV = [
   { href: 'index.html', label: 'Home', page: 'home', key: 'nav.home' },
   { href: 'guide.html', label: 'Guide', page: 'guide', key: 'nav.guide' },
   { href: 'explore.html', label: 'Explore scores', page: 'explore', key: 'nav.explore' },
   { href: 'about.html', label: 'About', page: 'about', key: 'nav.about' },
-];
+].filter((n) => !(STATIC_HOSTING && n.page === 'explore'));
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -44,7 +50,7 @@ function footer() {
             <select id="siteLang">${LANGUAGES.map((l) => `<option value="${l.id}">${l.name}</option>`).join('')}</select></label>
         </div>
         <div><h4 data-i18n="foot.product">Product</h4><ul>
-          <li><a href="app.html" data-i18n="foot.editor">Editor</a></li><li><a href="guide.html" data-i18n="foot.guide">Guide &amp; shortcuts</a></li><li><a href="explore.html" data-i18n="nav.explore">Explore scores</a></li>
+          <li><a href="app.html" data-i18n="foot.editor">Editor</a></li><li><a href="guide.html" data-i18n="foot.guide">Guide &amp; shortcuts</a></li>${STATIC_HOSTING ? '' : '<li><a href="explore.html" data-i18n="nav.explore">Explore scores</a></li>'}
         </ul></div>
         <div><h4 data-i18n="foot.project">Project</h4><ul>
           <li><a href="about.html" data-i18n="nav.about">About</a></li><li><a href="about.html#credits" data-i18n="foot.credits">Credits</a></li>

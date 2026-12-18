@@ -922,6 +922,8 @@ export class Cloud {
   }
 
   async share(): Promise<void> {
+    // no server (static hosting, the desktop app on its own, or offline): there is nothing to sign in to
+    if (!this.serverAvailable) return this.toast('Share links need an online Pianissimo server. Use Export to send the score as a file.');
     if (!this.user) return this.showAuth('Sign in to share your score with a link.', () => this.share());
     // sharing needs the latest version in the library
     if (!this.scoreId || this.status === 'Unsaved changes') {
