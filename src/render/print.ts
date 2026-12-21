@@ -31,7 +31,7 @@ export function buildPrintPages(score: Score): HTMLElement[] {
   scratch.style.cssText = 'position:absolute;left:-99999px;top:0;';
   document.body.append(scratch);
   // a printed part condenses runs of empty bars into multi-measure rests
-  const layout = renderScore(scratch, score, renderW, { multiRests: !!score.partName });
+  const layout = renderScore(scratch, score, renderW, { multiRests: !!score.partName, maxMeasuresPerSystem: 6 });
   // keep the root <svg> itself (its font and style attributes matter), not just its contents
   const source = scratch.querySelector('svg')!;
   scratch.remove();

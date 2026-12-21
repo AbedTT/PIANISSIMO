@@ -530,6 +530,8 @@ export interface RenderOptions {
   multiRests?: boolean;
   /** Editing hints on the page: notes out of the instrument's range in red. */
   hints?: boolean;
+  /** Maximum measures in a system, used to keep compact print layouts readable. */
+  maxMeasuresPerSystem?: number;
 }
 
 /**
@@ -641,7 +643,8 @@ export function renderScore(host: HTMLElement, original: Score, width: number, o
       (here.key !== undefined ? 12 * Math.abs(ctxs[m].key) + 14 : 0) + (here.time ? 30 : 0) + (here.clefs?.some((c) => c) ? 28 : 0);
     const header = line.length === 0 ? 50 + keyWidth(m) + (systems.length === 0 || here.time ? 30 : 0) : change;
     const w = desired(m) + header;
-    if (line.length > 0 && lineWidth + w > usable) {
+    const exceedsMeasureLimit = !!opts.maxMeasuresPerSystem && lastOf(m) - line[0] + 1 > opts.maxMeasuresPerSystem;
+    if (line.length > 0 && (lineWidth + w > usable || exceedsMeasureLimit)) {
       systems.push(line);
       line = [];
       lineWidth = 0;

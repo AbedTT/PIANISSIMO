@@ -65,4 +65,11 @@ describe('incremental rendering', () => {
     const l = renderScore(host, ed.score, 900);
     expect(renderStats).toEqual({ drawn: l.systems.length, reused: 0 });
   });
+
+  it('limits compact print systems to six measures', () => {
+    const ed = new Editor(newScore({ measures: 16, staves: [{ clef: 'treble' }] }));
+    const host = document.createElement('div');
+    const layout = renderScore(host, ed.score, 10000, { maxMeasuresPerSystem: 6 });
+    expect(layout.systems.map((system) => system.measures.length)).toEqual([6, 6, 4]);
+  });
 });
