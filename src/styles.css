@@ -94,6 +94,9 @@ a.brand { color: inherit; text-decoration: none; }
 .sheet-header input::placeholder, .footer-note-input::placeholder { color: var(--muted); opacity: 0.6; font-style: italic; }
 .score-wrap { position: relative; }
 #score svg { display: block; }
+.vf-flag { transform: scaleX(var(--flag-width-scale, 1)); transform-box: fill-box; }
+.vf-stavenote.flag-up .vf-flag { transform-origin: left center; }
+.vf-stavenote.flag-down .vf-flag { transform-origin: right center; }
 .score-wrap.pencil { cursor: crosshair; }
 
 .cursor {

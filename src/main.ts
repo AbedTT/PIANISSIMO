@@ -2007,6 +2007,29 @@ function initViewSettings() {
   const theme = $<HTMLSelectElement>('themeSelect');
   theme.value = themeChoice();
   theme.onchange = () => setTheme(theme.value as ThemeChoice);
+  const flagWidth = $<HTMLInputElement>('flagWidth');
+  const flagWidthOut = $<HTMLOutputElement>('flagWidthOut');
+  try {
+    const saved = localStorage.getItem('pianissimo:flagWidth');
+    const value = Number(saved);
+    if (saved !== null && Number.isInteger(value) && value >= 50 && value <= 150) flagWidth.value = String(value);
+  } catch {
+    // Keep the default width when browser storage is unavailable.
+  }
+  const applyFlagWidth = (persist = false) => {
+    const value = Number(flagWidth.value);
+    flagWidthOut.value = `${value}%`;
+    document.documentElement.style.setProperty('--flag-width-scale', String(value / 100));
+    if (persist) {
+      try {
+        localStorage.setItem('pianissimo:flagWidth', String(value));
+      } catch {
+        // The setting still applies for this session.
+      }
+    }
+  };
+  flagWidth.oninput = () => applyFlagWidth(true);
+  applyFlagWidth();
   const lang = $<HTMLSelectElement>('langSelect');
   lang.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${l.name}</option>`).join('');
   lang.value = currentLang();

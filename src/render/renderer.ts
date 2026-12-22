@@ -14,6 +14,7 @@ import {
   StaveConnector,
   StaveNote,
   StaveTie,
+  Stem,
   Tuplet,
   GhostNote,
   GraceNote,
@@ -992,6 +993,11 @@ export function renderScore(host: HTMLElement, original: Score, width: number, o
       for (const tv of tabVoices) f.joinVoices([tv]);
       f.format([...voicesToDraw, ...tabVoices], Math.max(noteWidth, 20));
       separateSameStemVoices(b);
+      b.lanes.flat().forEach((ln) =>
+        ln.notes.forEach((note) => {
+          if (note.hasFlag()) note.setAttribute('class', note.getStemDirection() === Stem.UP ? 'flag-up' : 'flag-down');
+        }),
+      );
       voicesToDraw.forEach((v) => v.draw(ctx));
       tabVoices.forEach((v) => {
         try {

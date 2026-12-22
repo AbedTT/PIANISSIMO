@@ -78,4 +78,15 @@ describe('incremental rendering', () => {
       );
     }
   });
+
+  it('marks standalone flags with their stem direction for width scaling', () => {
+    const ed = new Editor(newScore({ measures: 1, staves: [{ clef: 'treble' }] }));
+    ed.setDuration('8');
+    ed.typeLetter('C');
+    const host = document.createElement('div');
+
+    renderScore(host, ed.score, 700);
+
+    expect(host.querySelector('.vf-stavenote.flag-down .vf-flag')).not.toBeNull();
+  });
 });
