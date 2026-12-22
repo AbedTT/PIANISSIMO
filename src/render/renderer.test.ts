@@ -79,14 +79,25 @@ describe('incremental rendering', () => {
     }
   });
 
-  it('marks standalone flags with their stem direction for width scaling', () => {
+  it('narrows the spacing between notes joined by a beam', () => {
     const ed = new Editor(newScore({ measures: 1, staves: [{ clef: 'treble' }] }));
     ed.setDuration('8');
     ed.typeLetter('C');
+    ed.typeLetter('D');
     const host = document.createElement('div');
+    const ids = ed.score.measures[0].staves[0].filter((event) => event.pitches.length).slice(0, 2).map((event) => event.id);
 
-    renderScore(host, ed.score, 700);
+    const regular = renderScore(host, ed.score, 700, { horizontalNoteScale: 1 });
+    const regularX = ids.map((id) => {
+      const box = regular.events.get(id)!;
+      return box.x + box.width / 2;
+    });
+    const compact = renderScore(host, ed.score, 700, { horizontalNoteScale: 0.5 });
+    const compactX = ids.map((id) => {
+      const box = compact.events.get(id)!;
+      return box.x + box.width / 2;
+    });
 
-    expect(host.querySelector('.vf-stavenote.flag-down .vf-flag')).not.toBeNull();
+    expect(compactX[1] - compactX[0]).toBeCloseTo((regularX[1] - regularX[0]) * 0.5, 0);
   });
 });

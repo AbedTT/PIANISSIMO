@@ -83,6 +83,21 @@ export interface EventBox {
   width: number;
 }
 
+function compressBeamSpacing(beams: Beam[], scale: number) {
+  if (scale === 1) return;
+  for (const beam of beams) {
+    const notes = beam.getNotes().filter((note) => note.hasStem() && !note.isRest());
+    if (notes.length < 2) continue;
+    const positions = notes.map((note) => note.getStemX());
+    const center = (positions[0] + positions[positions.length - 1]) / 2;
+    notes.forEach((note, i) => {
+      const current = positions[i];
+      const target = center + (current - center) * scale;
+      note.setXShift(note.getXShift() + target - current);
+    });
+  }
+}
+
 export interface StaveBox {
   m: number;
   s: number;
@@ -533,6 +548,8 @@ export interface RenderOptions {
   hints?: boolean;
   /** Maximum measures in a system, used to keep compact print layouts readable. */
   maxMeasuresPerSystem?: number;
+  /** Scale standalone flags and horizontal spacing within beamed note groups. */
+  horizontalNoteScale?: number;
 }
 
 /**
@@ -769,6 +786,7 @@ export function renderScore(host: HTMLElement, original: Score, width: number, o
     multiVerse,
     diagrams,
     score.staves.map((d) => [d.clef, !!d.tab]),
+    opts.horizontalNoteScale ?? 1,
     shift,
     typeof document !== 'undefined' ? document.fonts?.status : '',
   ]);
@@ -993,6 +1011,7 @@ export function renderScore(host: HTMLElement, original: Score, width: number, o
       for (const tv of tabVoices) f.joinVoices([tv]);
       f.format([...voicesToDraw, ...tabVoices], Math.max(noteWidth, 20));
       separateSameStemVoices(b);
+      compressBeamSpacing(beams, opts.horizontalNoteScale ?? 1);
       b.lanes.flat().forEach((ln) =>
         ln.notes.forEach((note) => {
           if (note.hasFlag()) note.setAttribute('class', note.getStemDirection() === Stem.UP ? 'flag-up' : 'flag-down');

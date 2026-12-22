@@ -29,7 +29,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * by the staff size), then give each page a view (SVG viewBox) of the whole systems that
  * fit on it. Systems are never cut in half; page breaks after a bar are honoured.
  */
-export function buildPrintPages(score: Score): HTMLElement[] {
+export function buildPrintPages(score: Score, horizontalNoteScale = 1): HTMLElement[] {
   const size = PAGE_SIZES[score.print?.pageSize ?? 'a4'];
   const scale = score.print?.scale ?? 0.8;
   const contentWmm = size.w - 2 * MARGIN_MM;
@@ -42,6 +42,7 @@ export function buildPrintPages(score: Score): HTMLElement[] {
   const layout = renderScore(scratch, score, renderW, {
     multiRests: !!score.partName,
     maxMeasuresPerSystem: score.print?.barsPerLine ?? 6,
+    horizontalNoteScale,
   });
   // keep the root <svg> itself (its font and style attributes matter), not just its contents
   const source = scratch.querySelector('svg')!;

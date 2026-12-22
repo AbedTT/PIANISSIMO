@@ -59,6 +59,7 @@ initTheme();
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const editor = new Editor();
+let horizontalNoteScale = 1;
 const player = new Player();
 editor.onPreview = (p, s) => void player.preview(p, editor.score.staves[s]?.sound);
 editor.notice = (msg) => toast(msg);
@@ -621,7 +622,7 @@ function sheetWidth() {
 }
 
 function renderAll() {
-  layout = renderScore($('score'), editor.score, sheetWidth(), { hints: true });
+  layout = renderScore($('score'), editor.score, sheetWidth(), { hints: true, horizontalNoteScale });
   $<HTMLInputElement>('title').value = editor.score.title;
   $<HTMLInputElement>('composer').value = editor.score.composer;
   $<HTMLInputElement>('headerNote').value = editor.score.headerNote ?? '';
@@ -1809,7 +1810,7 @@ function printSource() {
 }
 
 function fillPrintPages(host: HTMLElement) {
-  const pages = buildPrintPages(printSource());
+  const pages = buildPrintPages(printSource(), horizontalNoteScale);
   host.replaceChildren(...pages);
   // the printer page must match the chosen paper size
   const size = PAGE_SIZES[editor.score.print?.pageSize ?? 'a4'];
@@ -2012,20 +2013,23 @@ function initViewSettings() {
   try {
     const saved = localStorage.getItem('pianissimo:flagWidth');
     const value = Number(saved);
-    if (saved !== null && Number.isInteger(value) && value >= 50 && value <= 150) flagWidth.value = String(value);
+    if (saved !== null && Number.isInteger(value) && value >= 50 && value <= 100) flagWidth.value = String(value);
   } catch {
     // Keep the default width when browser storage is unavailable.
   }
   const applyFlagWidth = (persist = false) => {
     const value = Number(flagWidth.value);
+    horizontalNoteScale = value / 100;
     flagWidthOut.value = `${value}%`;
-    document.documentElement.style.setProperty('--flag-width-scale', String(value / 100));
+    document.documentElement.style.setProperty('--flag-width-scale', String(horizontalNoteScale));
     if (persist) {
       try {
         localStorage.setItem('pianissimo:flagWidth', String(value));
       } catch {
         // The setting still applies for this session.
       }
+      renderAll();
+      if (!$('printModal').hidden) refreshPrintPreview();
     }
   };
   flagWidth.oninput = () => applyFlagWidth(true);
