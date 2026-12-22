@@ -19,7 +19,7 @@ import { INTERVALS, transposeKey } from './model/transpose';
 import { getLyric, MAX_VERSES } from './model/lyrics';
 import { extractPart, INSTRUMENTS, partOfStaff, partsOf, scoreFromInstruments } from './model/parts';
 import { contextAt } from './model/context';
-import { buildPrintPages, PAGE_SIZES } from './render/print';
+import { buildPrintPages, PAGE_SIZES, PRINT_SCALE_BY_BARS } from './render/print';
 import { ARTICULATIONS, COMMANDS, DYNAMICS, comboOf, commandFor, prettyKey, type AppActions, type Command } from './editor/commands';
 import { Editor } from './editor/editor';
 import { fromMusicXML, toMusicXML } from './io/musicxml';
@@ -1849,6 +1849,7 @@ function showPrintPreview() {
   $('printChecks').onclick = () => showChecks();
   const p = editor.score.print;
   $<HTMLSelectElement>('pageSize').value = p?.pageSize ?? 'a4';
+  $<HTMLSelectElement>('barsPerLine').value = String(p?.barsPerLine ?? 'auto');
   $<HTMLSelectElement>('staffSize').value = String(p?.scale ?? 0.8);
   const what = $<HTMLSelectElement>('printWhat');
   const parts = partsOf(editor.score);
@@ -1864,16 +1865,21 @@ function refreshPrintPreview() {
 }
 
 function initPrint() {
-  const onChange = () => {
+  const onChange = (barsChanged = false) => {
+    const rawBars = $<HTMLSelectElement>('barsPerLine').value;
+    const barsPerLine = rawBars === '3' ? 3 : rawBars === '4' ? 4 : rawBars === '5' ? 5 : rawBars === '6' ? 6 : undefined;
+    if (barsChanged && barsPerLine) $<HTMLSelectElement>('staffSize').value = String(PRINT_SCALE_BY_BARS[barsPerLine]);
     editor.setPrint({
       pageSize: $<HTMLSelectElement>('pageSize').value as 'a4' | 'letter',
       scale: parseFloat($<HTMLSelectElement>('staffSize').value),
+      barsPerLine,
     });
     refreshPrintPreview();
   };
-  $('pageSize').onchange = onChange;
+  $('pageSize').onchange = () => onChange();
   $('printWhat').onchange = () => refreshPrintPreview();
-  $('staffSize').onchange = onChange;
+  $('barsPerLine').onchange = () => onChange(true);
+  $('staffSize').onchange = () => onChange();
   $('printNow').onclick = () => {
     fillPrintPages($('printPages'));
     hideModals();

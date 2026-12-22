@@ -66,10 +66,16 @@ describe('incremental rendering', () => {
     expect(renderStats).toEqual({ drawn: l.systems.length, reused: 0 });
   });
 
-  it('limits compact print systems to six measures', () => {
+  it('respects the selected maximum measures per print system', () => {
     const ed = new Editor(newScore({ measures: 16, staves: [{ clef: 'treble' }] }));
     const host = document.createElement('div');
-    const layout = renderScore(host, ed.score, 10000, { maxMeasuresPerSystem: 6 });
-    expect(layout.systems.map((system) => system.measures.length)).toEqual([6, 6, 4]);
+    for (const maxMeasuresPerSystem of [3, 4, 5, 6]) {
+      const layout = renderScore(host, ed.score, 10000, { maxMeasuresPerSystem });
+      expect(layout.systems.map((system) => system.measures.length)).toEqual(
+        Array.from({ length: Math.ceil(16 / maxMeasuresPerSystem) }, (_, i) =>
+          Math.min(maxMeasuresPerSystem, 16 - i * maxMeasuresPerSystem),
+        ),
+      );
+    }
   });
 });

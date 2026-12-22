@@ -149,7 +149,7 @@
         </div>
         <h3>View</h3>
         <label>Theme <select id="themeSelect">
-          <option value="auto">Automatic</option>
+          <option value="auto">Automatic (up to 6 bars)</option>
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select></label>
@@ -298,9 +298,18 @@
             <option value="letter">US Letter (8.5 × 11 in)</option>
           </select></label>
           <label>Print <select id="printWhat"><option value="score">Full score</option></select></label>
+          <label>Bars per line <select id="barsPerLine">
+            <option value="auto">Automatic</option>
+            <option value="3">3 bars</option>
+            <option value="4">4 bars</option>
+            <option value="5">5 bars</option>
+            <option value="6">6 bars</option>
+          </select></label>
           <label>Staff size <select id="staffSize">
-            <option value="0.32">Extra small (up to 6 bars per line)</option>
-            <option value="0.65">Small (more bars per line)</option>
+            <option value="0.65">Small</option>
+            <option value="0.49">Compact</option>
+            <option value="0.39">Very small</option>
+            <option value="0.32">Extra small</option>
             <option value="0.8">Medium</option>
             <option value="0.95">Large</option>
             <option value="1.1">Extra large (easy reading)</option>
@@ -309,7 +318,7 @@
           <button id="printChecks" class="link-btn" hidden></button>
           <button id="printNow" class="primary">Print / Save PDF</button>
         </div>
-        <p class="hint">Tip: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> forces a new line after a bar, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> a new page.</p>
+        <p class="hint">A bar-count choice sets a target and starting staff size; dense notation or manual breaks may produce fewer bars. Adjust staff size to refine the layout. Tip: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> forces a new line after a bar, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> a new page.</p>
         <div id="printPreview" class="print-preview"></div>
       </div>
     </div>

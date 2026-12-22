@@ -14,6 +14,14 @@ const FOOTER_NOTE_MM = 12; // the score's footer note, on the first page
 const RUNNING_HEADER_MM = 7; // small title on later pages
 const PX_PER_MM = 96 / 25.4;
 
+/** Starting staff size for the requested bar density; users can still adjust it afterward. */
+export const PRINT_SCALE_BY_BARS: Record<3 | 4 | 5 | 6, number> = {
+  3: 0.65,
+  4: 0.49,
+  5: 0.39,
+  6: 0.32,
+};
+
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /**
@@ -31,7 +39,10 @@ export function buildPrintPages(score: Score): HTMLElement[] {
   scratch.style.cssText = 'position:absolute;left:-99999px;top:0;';
   document.body.append(scratch);
   // a printed part condenses runs of empty bars into multi-measure rests
-  const layout = renderScore(scratch, score, renderW, { multiRests: !!score.partName, maxMeasuresPerSystem: 6 });
+  const layout = renderScore(scratch, score, renderW, {
+    multiRests: !!score.partName,
+    maxMeasuresPerSystem: score.print?.barsPerLine ?? 6,
+  });
   // keep the root <svg> itself (its font and style attributes matter), not just its contents
   const source = scratch.querySelector('svg')!;
   scratch.remove();

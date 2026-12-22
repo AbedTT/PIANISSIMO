@@ -161,6 +161,8 @@ export interface PrintSettings {
   pageSize: PageSize;
   /** Staff size as a fraction of the on-screen size (smaller fits more bars per line). */
   scale: number;
+  /** Maximum measures per printed system; undefined uses automatic packing (up to six). */
+  barsPerLine?: 3 | 4 | 5 | 6;
 }
 
 export type AccompanimentStyle = 'block' | 'pop' | 'arpeggio' | 'waltz' | 'strum';

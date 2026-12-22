@@ -77,5 +77,7 @@ describe('layout settings', () => {
     expect(ed.score.measures[1].pageBreak).toBe(true);
     ed.setPrint({ pageSize: 'letter' });
     expect(ed.score.print).toEqual({ pageSize: 'letter', scale: 0.8 });
+    ed.setPrint({ barsPerLine: 5, scale: 0.39 });
+    expect(ed.score.print).toEqual({ pageSize: 'letter', scale: 0.39, barsPerLine: 5 });
   });
 });
